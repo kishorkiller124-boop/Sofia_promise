@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>To My Princess Across the Miles</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Poppins', sans-serif;
+ overflow-x: hidden;
+ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+ color: #fff;
+ }
+
+ .font-dancing {
+ font-family: 'Dancing Script', cursive;
+ }
+
+ .font-playfair {
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* Eiffel Tower Animation */
+ .eiffel-container {
+ position: fixed;
+ bottom: 0;
+ right: -100px;
+ width: 400px;
+ height: 600px;
+ opacity: 0.15;
+ z-index: 0;
+ pointer-events: none;
+ }
+
+ .eiffel-tower {
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(to top, #ffd700 0%, transparent 100%);
+ clip-path: polygon(40% 100%, 45% 60%, 35% 60%, 45% 30%, 40% 30%, 48% 0%, 52% 0%, 60% 30%, 55% 30%, 65% 60%, 55% 60%, 60% 100%);
+ animation: towerGlow 4s ease-in-out infinite;
+ }
+
+ @keyframes towerGlow {
+ 0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+ 50% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
+ }
+
+ /* Sparkles */
+ .sparkle {
+ position: fixed;
+ width: 4px;
+ height: 4px;
+ background: #ffd700;
+ border-radius: 50%;
+ animation: sparkle 3s linear infinite;
+ z-index: 1;
+ }
+
+ @keyframes sparkle {
+ 0%, 100% { opacity: 0; transform: scale(0); }
+ 50% { opacity: 1; transform: scale(1); }
+ }
+
+ /* Sections */
+ .section {
+ min-height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ position: relative;
+ z-index: 10;
+ padding: 2rem;
+ }
+
+ .hidden-section {
+ display: none !important;
+ }
+
+ /* Glass Card */
+ .glass-card {
+ background: rgba(255, 255, 255, 0.05);
+ backdrop-filter: blur(20px);
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+ }
+
+ /* Animations */
+ @keyframes float {
+ 0%, 100% { transform: translateY(0px) rotate(0deg); }
+ 50% { transform: translateY(-20px) rotate(2deg); }
+ }
+
+ @keyframes heartbeat {
+ 0%, 100% { transform: scale(1); }
+ 25% { transform: scale(1.05); }
+ 50% { transform: scale(1); }
+ 75% { transform: scale(1.05); }
+ }
+
+ @keyframes slideUp {
+ from { opacity: 0; transform: translateY(50px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ @keyframes fadeIn {
+ from { opacity: 0; }
+ to { opacity: 1; }
+ }
+
+ @keyframes glow {
+ 0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+ 50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+ }
+
+ @keyframes planeFly {
+ 0% { transform: translateX(-100vw) translateY(20px); }
+ 100% { transform: translateX(100vw) translateY(-20px); }
+ }
+
+ .animate-float { animation: float 6s ease-in-out infinite; }
+ .animate-heartbeat { animation: heartbeat 2s ease-in-out infinite; }
+ .animate-slide-up { animation: slideUp 1s ease-out forwards; }
+ .animate-fade-in { animation: fadeIn 2s ease-out forwards; }
+ .animate-glow { animation: glow 2s ease-in-out infinite; }
+
+ /* Typewriter */
+ .typewriter {
+ overflow: hidden;
+ border-right: 3px solid rgba(255, 215, 0, 0.8);
+ white-space: nowrap;
+ animation: write 3s steps(50) forwards, blink 0.75s step-end infinite;
+ max-width: 100%;
+ }
+
+ @keyframes write {
+ from { width: 0; }
+ to { width: 100%; }
+ }
+
+ @keyframes blink {
+ 50% { border-color: transparent; }
+ }
+
+ @media (max-width: 768px) {
+ .typewriter {
+ white-space: normal;
+ border-right: none;
+ animation: fadeIn 2s ease-out forwards;
+ }
+ }
+
+ /* Plane Animation */
+ .plane {
+ position: fixed;
+ font-size: 3rem;
+ z-index: 5;
+ animation: planeFly 15s linear infinite;
+ top: 20%;
+ filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+ }
+
+ /* Photo Polaroid */
+ .polaroid {
+ background: white;
+ padding: 1rem;
+ padding-bottom: 3rem;
+ box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+ transform: rotate(-3deg);
+ transition: all 0.3s ease;
+ }
+
+ .polaroid:hover {
+ transform: rotate(0deg) scale(1.05);
+ }
+
+ /* Promise Ticket */
+ .ticket {
+ background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+ color: #1a1a2e;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .ticket::before {
+ content: '';
+ position: absolute;
+ top: 50%;
+ left: -10px;
+ width: 20px;
+ height: 20px;
+ background: #1a1a2e;
+ border-radius: 50%;
+ transform: translateY(-50%);
+ }
+
+ .ticket::after {
+ content: '';
+ position: absolute;
+ top: 50%;
+ right: -10px;
+ width: 20px;
+ height: 20px;
+ background: #1a1a2e;
+ border-radius: 50%;
+ transform: translateY(-50%);
+ }
+
+ /* Button Styles */
+ .btn-primary {
+ background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+ color: #1a1a2e;
+ transition: all 0.3s ease;
+ position: relative;
+ overflow: hidden;
+ font-weight: 600;
+ }
+
+ .btn-primary::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+ transition: left 0.5s;
+ }
+
+ .btn-primary:hover::before {
+ left: 100%;
+ }
+
+ .btn-primary:hover {
+ transform: scale(1.05);
+ box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+ }
+
+ /* Distance Counter */
+ .distance-number {
+ font-variant-numeric: tabular-nums;
+ background: linear-gradient(135deg, #ffd700, #ffed4e);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ }
+
+ /* Heart Particles */
+ .heart-particle {
+ position: fixed;
+ pointer-events: none;
+ animation: heartFloat 4s ease-out forwards;
+ z-index: 1000;
+ }
+
+ @keyframes heartFloat {
+ 0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+ 100% { transform: translateY(-100vh) scale(1.5) rotate(360deg); opacity: 0; }
+ }
+
+ /* Castle Silhouette */
+ .castle {
+ position: fixed;
+ bottom: 0;
+ left: -50px;
+ width: 300px;
+ height: 400px;
+ opacity: 0.1;
+ z-index: 0;
+ pointer-events: none;
+ }
+
+ /* Scroll indicator */
+ .scroll-indicator {
+ position: absolute;
+ bottom: 2rem;
+ left: 50%;
+ transform: translateX(-50%);
+ animation: bounce 2s infinite;
+ color: #ffd700;
+ }
+
+ @keyframes bounce {
+ 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+ 40% { transform: translateX(-50%) translateY(-10px); }
+ 60% { transform: translateX(-50%) translateY(-5px); }
+ }
+
+ /* Aurora Effect */
+ .aurora {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: 
+ radial-gradient(ellipse at 20% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+ radial-gradient(ellipse at 80% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+ radial-gradient(ellipse at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+ z-index: 0;
+ animation: auroraMove 10s ease-in-out infinite;
+ }
+
+ @keyframes auroraMove {
+ 0%, 100% { transform: translate(0, 0); }
+ 33% { transform: translate(30px, -30px); }
+ 66% { transform: translate(-20px, 20px); }
+ }
+
+ /* Confetti */
+ .confetti {
+ position: fixed;
+ width: 10px;
+ height: 10px;
+ pointer-events: none;
+ animation: confetti-fall 3s ease-out forwards;
+ z-index: 9999;
+ }
+
+ @keyframes confetti-fall {
+ 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+ 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+ }
+ </style>
+</head>
+<body>
+
+ <!-- Background Effects -->
+ <div class="aurora"></div>
+ <div id="sparkles-container"></div>
+ 
+ <!-- Eiffel Tower -->
+ <div class="eiffel-container">
+ <div class="eiffel-tower"></div>
+ </div>
+
+ <!-- Castle -->
+ <div class="castle">
+ <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <path d="M100 20 L100 60 M70 60 L70 100 M130 60 L130 100 M50 100 L150 100 L150 280 L50 280 Z" stroke="currentColor" stroke-width="3"/>
+ <path d="M30 100 L50 60 L70 100 M130 100 L150 60 L170 100 M90 20 L100 0 L110 20" stroke="currentColor" stroke-width="3"/>
+ <rect x="85" y="200" width="30" height="80" rx="15" stroke="currentColor" stroke-width="3"/>
+ </svg>
+ </div>
+
+ <!-- Flying Plane -->
+ <div class="plane"> ✈️</div>
+
+ <!-- SECTION 1: Opening -->
+ <section id="section1" class="section">
+ <div class="text-center max-w-4xl mx-auto z-10">
+ <div class="mb-6 animate-float">
+ <span class="text-6xl md:text-8xl"> 👑✨</span>
+ </div>
+ 
+ <p class="text-yellow-400 text-sm uppercase tracking-[0.3em] mb-4 animate-fade-in">A Message From Across The Miles</p>
+ 
+ <h1 class="font-dancing text-5xl md:text-7xl text-white mb-6 animate-fade-in">
+ To My Dear Princess
+ </h1>
+ 
+ <div class="h-20 flex items-center justify-center mb-8">
+ <p id="typewriter-text" class="font-playfair text-xl md:text-2xl text-gray-300 italic typewriter">
+ Distance means so little when someone means so much...
+ </p>
+ </div>
+
+ <button onclick="nextSection(2)" class="btn-primary px-8 py-4 rounded-full text-lg animate-glow">
+ Open My Heart 💌
+ </button>
+
+ <div class="scroll-indicator text-2xl">
+ ↓
+ </div>
+ </div>
+ </section>
+
+ <!-- SECTION 2: The Missing Piece -->
+ <section id="section2" class="section hidden-section">
+ <div class="glass-card rounded-3xl p-8 md:p-12 max-w-4xl w-full mx-4">
+ <div class="grid md:grid-cols-2 gap-8 items-center">
+ <div>
+ <h2 class="font-dancing text-4xl md:text-5xl text-yellow-400 mb-6">
+ I Miss You More Than Words
+ </h2>
+ 
+ <div class="space-y-4 font-playfair text-lg text-gray-300 leading-relaxed">
+ <p>
+ Every day without you feels like a chapter missing from my favorite book. The conversations we have are bright spots in my day, but I crave the moment when I can finally see your smile in person.
+ </p>
+ <p class="text-yellow-200 italic">
+ "I hate this distance. I hate that I can't reach out and hold your hand when you need it. I hate that miles separate us when all I want is to be right there beside you."
+ </p>
+ <p>
+ But know this—every second of waiting is worth it because it's you I'm waiting for.
+ </p>
+ </div>
+ </div>
+ 
+ <div class="flex justify-center">
+ <div class="polaroid bg-white p-4 pb-12 transform -rotate-3 shadow-2xl max-w-xs">
+ <div class="bg-gradient-to-br from-purple-400 to-pink-400 w-full h-48 rounded flex items-center justify-center text-6xl">
+ 🥺💭
+ </div>
+ <p class="font-dancing text-gray-800 text-center mt-4 text-xl">Wish you were here...</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="text-center mt-10">
+ <button onclick="nextSection(3)" class="btn-primary px-8 py-4 rounded-full text-lg">
+ Our Promised Adventure 🗼
+ </button>
+ </div>
+ </div>
+ </section>
+
+ <!-- SECTION 3: Paris & Disneyland Promise -->
+ <section id="section3" class="section hidden-section">
+ <div class="max-w-6xl mx-auto w-full px-4">
+ <div class="text-center mb-12">
+ <h2 class="font-dancing text-5xl md:text-6xl text-yellow-400 mb-4">
+ Our Parisian Dream
+ </h2>
+ <p class="font-playfair text-xl text-gray-400">Where magic becomes reality</p>
+ </div>
+
+ <div class="grid md:grid-cols-2 gap-8 mb-12">
+ <!-- Paris Card -->
+ <div class="glass-card rounded-2xl p-8 text-center transform hover:scale-105 transition-all duration-500">
+ <div class="text-6xl mb-4 animate-float"> 🗼</div>
+ <h3 class="font-playfair text-2xl text-yellow-400 font-bold mb-4">Paris Together</h3>
+ <p class="text-gray-300 leading-relaxed mb-4">
+ I dream of walking hand-in-hand along the Seine, watching the sunset from the Eiffel Tower, and sharing croissants at a cozy café. Every romantic spot in the City of Light is waiting for us.
+ </p>
+ <div class="text-yellow-200 font-dancing text-xl">"Paris is not just a city, it's our future memory"</div>
+ </div>
+
+ <!-- Disneyland Card -->
+ <div class="ticket rounded-2xl p-8 text-center transform hover:scale-105 transition-all duration-500 shadow-2xl">
+ <div class="text-6xl mb-4 animate-float" style="animation-delay: 0.5s"> 🏰🎠</div>
+ <h3 class="font-playfair text-2xl font-bold mb-2">Disneyland Paris</h3>
+ <p class="text-sm font-bold uppercase tracking-wider mb-4">Admit One: Our First Trip</p>
+ <p class="leading-relaxed mb-4 opacity-90">
+ I promised you Disneyland in Paris, and I keep my promises. This will be our first adventure together—where fairy tales come true and dreams become memories.
+ </p>
+ <div class="border-t-2 border-dashed border-gray-800 pt-4 mt-4">
+ <p class="font-dancing text-xl">Valid for: You & Me ❤️</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="glass-card rounded-2xl p-8 max-w-3xl mx-auto text-center">
+ <p class="font-playfair text-xl text-gray-300 italic">
+ "I can't wait to see your eyes light up when you see the castle. I can't wait to hold your hand through every ride. I can't wait to make you feel like the princess you are."
+ </p>
+ </div>
+
+ <div class="text-center mt-10">
+ <button onclick="nextSection(4)" class="btn-primary px-8 py-4 rounded-full text-lg">
+ Counting the Days ⏳
+ </button>
+ </div>
+ </div>
+ </section>
+
+ <!-- SECTION 4: Distance Counter -->
+ <section id="section4" class="section hidden-section">
+ <div class="glass-card rounded-3xl p-8 md:p-16 max-w-4xl w-full mx-4 text-center">
+ <h2 class="font-dancing text-4xl md:text-5xl text-yellow-400 mb-8">
+ Until I See You Again
+ </h2>
+
+ <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+ <div class="bg-white/5 rounded-xl p-6">
+ <div class="distance-number text-4xl md:text-5xl font-bold mb-2" id="days">000</div>
+ <p class="text-gray-400 text-sm uppercase tracking-wider">Days</p>
+ </div>
+ <div class="bg-white/5 rounded-xl p-6">
+ <div class="distance-number text-4xl md:text-5xl font-bold mb-2" id="hours">00</div>
+ <p class="text-gray-400 text-sm uppercase tracking-wider">Hours</p>
+ </div>
+ <div class="bg-white/5 rounded-xl p-6">
+ <div class="distance-number text-4xl md:text-5xl font-bold mb-2" id="minutes">00</div>
+ <p class="text-gray-400 text-sm uppercase tracking-wider">Minutes</p>
+ </div>
+ <div class="bg-white/5 rounded-xl p-6">
+ <div class="distance-number text-4xl md:text-5xl font-bold mb-2" id="seconds">00</div>
+ <p class="text-gray-400 text-sm uppercase tracking-wider">Seconds</p>
+ </div>
+ </div>
+
+ <p class="font-playfair text-xl text-gray-300 mb-8">
+ Of missing you. Of waiting. Of loving you from afar.<br>
+ But also of getting closer to the moment I finally hold you.
+ </p>
+
+ <div class="flex justify-center gap-4 text-4xl mb-8">
+ <span class="animate-heartbeat"> ✈️</span>
+<span class="animate-heartbeat" style="animation-delay: 0.2s">➡️</span>
+<span class="animate-heartbeat" style="animation-delay: 0.4s">🤗</span>
+ </div>
+
+<button onclick="nextSection(5)" class="btn-primary px-8 py-4 rounded-full text-lg">
+My Gratitude 💝
+ </button>
+ </div>
+ </section>
+
+ <!-- SECTION 5: Thank You -->
+ <section id="section5" class="section hidden-section">
+ <div class="max-w-4xl mx-auto w-full px-4 text-center">
+ <div class="glass-card rounded-3xl p-8 md:p-12 mb-8">
+ <h2 class="font-dancing text-4xl md:text-6xl text-yellow-400 mb-8">
+ Thank You, My Princess
+ </h2>
+
+ <div class="space-y-6 font-playfair text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
+ <p>
+ Thank you for being there when the world felt heavy. Thank you for trusting me with your thoughts, your dreams, and your heart.
+ </p>
+ <p class="text-yellow-200 italic text-2xl">
+ "In a world full of temporary things, you are my forever person."
+ </p>
+ <p>
+ Thank you for believing in us even when the distance tests our patience. Thank you for choosing to stay, for choosing to wait, for choosing me.
+ </p>
+ </div>
+
+ <div class="grid md:grid-cols-3 gap-6 mt-12">
+ <div class="text-center">
+<div class="text-4xl mb-3 animate-float">🤝</div>
+<p class="text-yellow-400 font-semibold">Trust</p>
+ <p class="text-sm text-gray-400">Thank you for believing in me</p>
+ </div>
+<div class="text-center">
+<div class="text-4xl mb-3 animate-float" style="animation-delay: 0.3s">💬</div>
+<p class="text-yellow-400 font-semibold">Presence</p>
+<p class="text-sm text-gray-400">Thank you for always being there</p>
+</div>
+<div class="text-center">
+<div class="text-4xl mb-3 animate-float" style="animation-delay: 0.6s">💕</div>
+<p class="text-yellow-400 font-semibold">Love</p>
+<p class="text-sm text-gray-400">Thank you for loving me back</p>
+</div>
+</div>
+</div>
+
+<button onclick="nextSection(6)" class="btn-primary px-10 py-5 rounded-full text-xl font-bold animate-glow">
+My Final Words 💌
+</button>
+</div>
+</section>
+
+ <!-- SECTION 6: The Declaration -->
+ <section id="section6" class="section hidden-section">
+ <div class="glass-card rounded-3xl p-8 md:p-16 max-w-3xl w-full mx-4 text-center relative overflow-hidden">
+ <div id="final-hearts" class="absolute inset-0 pointer-events-none"></div>
+   
+ <div class="relative z-10">
+<div class="text-8xl mb-6 animate-heartbeat">👑💖</div>
+ 
+ <h2 class="font-dancing text-5xl md:text-7xl text-yellow-400 mb-8">
+ I Love You More
+ </h2>
+
+ <div class="font-playfair text-xl md:text-2xl text-gray-300 leading-relaxed space-y-6 mb-12">
+ <p class="text-yellow-200 italic text-2xl md:text-3xl">
+ "See you soon, my princess.<br>
+ Paris awaits us.<br>
+ Disneyland awaits us.<br>
+ Our future awaits us."
+ </p>
+ <p>
+ Until then, keep this close to your heart:<br>
+ You are loved. You are missed. You are cherished.<br>
+ And I am coming for you.
+ </p>
+ </div>
+
+ <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+ <button onclick="createCelebration()" class="btn-primary px-10 py-5 rounded-full text-xl font-bold animate-glow">
+ I Love You Too! 💕
+ </button>
+ </div>
+
+ <p class="mt-12 font-dancing text-2xl text-yellow-400">
+ Yours always,<br>
+ Your Best Friend
+ </p>
+ </div>
+ </div>
+ </section>
+
+ <script>
+ // Create sparkles
+ function createSparkles() {
+ const container = document.getElementById('sparkles-container');
+ for (let i = 0; i < 50; i++) {
+ const sparkle = document.createElement('div');
+ sparkle.className = 'sparkle';
+ sparkle.style.left = Math.random() * 100 + '%';
+ sparkle.style.top = Math.random() * 100 + '%';
+ sparkle.style.animationDelay = Math.random() * 3 + 's';
+ sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+ container.appendChild(sparkle);
+ }
+ }
+ createSparkles();
+
+ // Navigation
+ function nextSection(num) {
+ document.querySelectorAll('.section').forEach(section => {
+ section.classList.add('hidden-section');
+ });
+ 
+ const target = document.getElementById('section' + num);
+ target.classList.remove('hidden-section');
+ 
+ if (num === 4) {
+ startCountdown();
+ }
+ 
+ if (num === 6) {
+ startFinalHearts();
+ }
+ 
+ window.scrollTo(0, 0);
+ }
+
+ // Countdown Timer (Set your target date here)
+ function startCountdown() {
+ // Set your planned meeting date here (YYYY, MM-1, DD)
+ const targetDate = new Date(2024, 11, 25); // Example: Dec 25, 2024
+ 
+ function update() {
+ const now = new Date();
+ const diff = targetDate - now;
+ 
+ if (diff > 0) {
+ const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+ const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+ const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+ const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+ 
+ document.getElementById('days').textContent = String(days).padStart(3, '0');
+ document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+ document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+ document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+ }
+ }
+ 
+ update();
+ setInterval(update, 1000);
+ }
+
+ // Final hearts animation
+ function startFinalHearts() {
+ const container = document.getElementById('final-hearts');
+const hearts = ['💕', '💖', '💗', '💓', '💝', '💘', '👑', '✨'];
+ 
+ setInterval(() => {
+ const heart = document.createElement('div');
+ heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+ heart.style.position = 'absolute';
+ heart.style.left = Math.random() * 100 + '%';
+ heart.style.bottom = '0';
+ heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+ heart.style.opacity = '0.6';
+ heart.style.animation = 'heartFloat 5s ease-out forwards';
+ container.appendChild(heart);
+ 
+ setTimeout(() => heart.remove(), 5000);
+ }, 400);
+ }
+
+ // Celebration
+ function createCelebration() {
+ const colors = ['#ffd700', '#ff6b9d', '#c44569', '#f8b500', '#ff9ff3'];
+ 
+ // Confetti
+ for (let i = 0; i < 100; i++) {
+ setTimeout(() => {
+ const confetti = document.createElement('div');
+ confetti.className = 'confetti';
+ confetti.style.left = Math.random() * 100 + 'vw';
+ confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+ confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+ confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+ document.body.appendChild(confetti);
+ 
+ setTimeout(() => confetti.remove(), 4000);
+ }, i * 20);
+ }
+
+ // Hearts
+ for (let i = 0; i < 30; i++) {
+ setTimeout(() => {
+ const heart = document.createElement('div');
+ heart.className = 'heart-particle';
+ heart.innerHTML = '💖';
+ heart.style.left = Math.random() * window.innerWidth + 'px';
+ heart.style.top = window.innerHeight + 'px';
+ heart.style.fontSize = (Math.random() * 40 + 20) + 'px';
+ document.body.appendChild(heart);
+ 
+ setTimeout(() => heart.remove(), 4000);
+ }, i * 100);
+ }
+
+// Show sweet alert
+setTimeout(() => {
+alert('💕 Message received! I love you too, my princess! See you in Paris! 👑✨');
+}, 1000);
+}
+
+ // Parallax effect
+ document.addEventListener('mousemove', (e) => {
+ const x = e.clientX / window.innerWidth;
+ const y = e.clientY / window.innerHeight;
+ 
+ document.querySelector('.eiffel-container').style.transform = 
+ `translate(${x * 20}px, ${y * 20}px)`;
+ document.querySelector('.castle').style.transform = 
+ `translate(${-x * 20}px, ${y * 20}px)`;
+ });
+
+ // Restart typewriter
+ setInterval(() => {
+ const text = document.getElementById('typewriter-text');
+ if (text) {
+ text.style.animation = 'none';
+ setTimeout(() => {
+ text.style.animation = 'write 3s steps(50) forwards, blink 0.75s step-end infinite';
+ }, 100);
+ }
+ }, 10000);
+ </script>
+</body>
+</html>
